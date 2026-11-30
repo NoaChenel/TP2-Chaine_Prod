@@ -52,12 +52,13 @@ jobs:
       - name: Run tests with coverage
         env:
             DATABASE_URL: mysql://symfony:symfony@127.0.0.1:3306/symfony
-            CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         run:
             php bin/phpunit --coverage-text --coverage-clover=coverage.xml
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v3
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         with:
             file: ./coverage.xml
             fail_ci_if_error: true
