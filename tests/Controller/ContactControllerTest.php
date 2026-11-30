@@ -11,7 +11,7 @@ class ContactControllerTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/contact');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Contact');
+        $this->assertSelectorTextContains('h1', 'Formulaire de contact');
     }
 
     public function testContactFormSubmission(): void
