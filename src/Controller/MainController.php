@@ -41,7 +41,7 @@ final class MainController extends AbstractController
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
 
-    #[Route('', name: 'index')]
+    #[Route('contact', name: 'index')]
     public function index(Request $request, EntityManagerInterface $em): Response
     {
         $contact = new Contact();
