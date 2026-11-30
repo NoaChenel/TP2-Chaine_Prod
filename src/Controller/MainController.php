@@ -60,7 +60,7 @@ final class MainController extends AbstractController
             $em->persist($contact);
             $em->flush();
 
-            return $this->redirectToRoute('main_index');
+            return $this->redirectToRoute('contact');
         }
 
         return $this->render('main/index.html.twig', [
